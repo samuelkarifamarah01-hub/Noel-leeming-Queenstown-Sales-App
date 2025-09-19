@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noel Leeming - 5 Star Sales Coaching</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Energetic & Playful -->
+    <!-- Application Structure Plan: The SPA is designed as a motivational, single-page journey for the sales team. It starts with the main goal (Hero Section), explains the core philosophy shift (Reframing Salesmanship), tackles mental blocks (Myth Busting), shows current performance visually (Dashboard), provides actionable steps (The Playbook), and details team incentives (Winning Together). This thematic flow was chosen to guide the user from high-level vision to practical application, making the coaching more engaging and digestible than a linear report. -->
+    <!-- Visualization & Content Choices: 
+        - Main 5% Goal -> Goal: Inform -> Viz: Big Number -> Justification: High impact, sets the primary focus.
+        - KPI Performance -> Goal: Compare/Change -> Viz: Donut & Bar Charts (Chart.js) -> Justification: Donut chart clearly shows progress to a single target. Bar chart effectively compares multiple current KPIs against their goals.
+        - Sales Scenarios -> Goal: Organize/Inform -> Viz: Interactive Cards (HTML/CSS) -> Justification: Breaks down complex ideas into digestible, engaging pieces.
+        - Spiv Sharing Logic -> Goal: Organize -> Viz: Flow Chart (HTML/CSS) -> Justification: Clearly visualizes a step-by-step process without using prohibited libraries.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #118AB2, #06D6A0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <main class="container mx-auto px-4 py-8 md:py-16">
+
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-black text-[#073B4C] mb-2">Elevating Our Game</h1>
+            <p class="text-lg md:text-xl text-[#118AB2]">Becoming a <span class="font-bold">5-Star Sales Team</span></p>
+        </header>
+
+        <section id="goal" class="text-center bg-white rounded-2xl shadow-lg p-8 md:p-12 mb-20">
+            <p class="text-2xl font-semibold text-[#073B4C] mb-4">Our New Challenge: A Badge of Honour</p>
+            <div class="flex justify-center items-center">
+                <div class="text-8xl md:text-9xl font-black gradient-text">5%</div>
+                <h2 class="text-3xl md:text-5xl font-bold text-[#073B4C] ml-4">Services KPI<br>Across the Board</h2>
+            </div>
+            <p class="mt-6 text-lg text-gray-600 max-w-2xl mx-auto">This isn't just a number. It's our commitment to becoming true <span class="font-bold text-[#118AB2]">Service Salesmen</span>, providing complete solutions that our customers value.</p>
+        </section>
+
+        <section id="mindset" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#073B4C]">What is True Salesmanship?</h2>
+                <p class="text-lg text-gray-600 mt-2">It's about anticipating needs and protecting our customers' enjoyment.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg p-8 transform hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-[#FF6B6B] text-white rounded-full h-12 w-12 flex items-center justify-center text-2xl font-bold">!</div>
+                        <h3 class="text-2xl font-bold text-[#073B4C] ml-4">The Laptop & Coffee Spill</h3>
+                    </div>
+                    <p class="text-gray-700">A business customer buys a $2,000 laptop. They're happy. But one accidental coffee spill can destroy their investment and productivity. Without damage protection, the value and enjoyment are cut short. We have the power to prevent that frustration.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 transform hover:scale-105 transition-transform duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-[#FFD166] text-white rounded-full h-12 w-12 flex items-center justify-center text-2xl font-bold">!</div>
+                        <h3 class="text-2xl font-bold text-[#073B4C] ml-4">The AirPod & The Dryer</h3>
+                    </div>
+                    <p class="text-gray-700">A customer loves their new AirPods. But one moment of forgetfulness—leaving them in a pocket before laundry—can lead to a costly mistake. Our protection plan is the simple, affordable peace of mind they didn't even know they needed.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="dashboard" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#073B4C]">Our Performance Dashboard</h2>
+                <p class="text-lg text-gray-600 mt-2">Tracking our journey to becoming a 5-Star Team.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h3 class="text-xl font-bold text-center text-[#073B4C] mb-4">Services KPI Progress</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="servicesDonutChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                     <h3 class="text-xl font-bold text-center text-[#073B4C] mb-4">Weekly KPI Snapshot</h3>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="kpiBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="playbook" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#073B4C]">The Winning Playbook</h2>
+                <p class="text-lg text-gray-600 mt-2">Simple, effective techniques to get us to 5%.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-2">Acknowledge Everyone</h3>
+                    <p class="text-gray-600">A warm greeting at the door sets the stage. It shows we care from the very first second.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-2">Leverage Bundles</h3>
+                    <p class="text-gray-600">Use promotions like MS365 + Trend Micro. The $40 discount is the perfect amount to put towards a protection plan.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-2">Use Personal Stories</h3>
+                    <p class="text-gray-600">Share a real, quick story about how protection helped you or another customer. Authenticity builds trust instantly.</p>
+                </div>
+                 <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-2">Offer a Freebie</h3>
+                    <p class="text-gray-600">Like Allayna giving a free mouse with a laptop bundle, a small gesture can open the door to a bigger services conversation.</p>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-2">Know Your Events</h3>
+                    <p class="text-gray-600">Be aware of events like ANZ Daffodil Day. Use the offered discounts to steer the conversation towards services.</p>
+                </div>
+                 <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-[#118AB2] mb-2">Discount High-Margin Items</h3>
+                    <p class="text-gray-600">If an item has a high margin, using a small discount to secure a long-term protection plan is a smart, profitable win.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pitch-generator" class="mb-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#073B4C]">Service Pitch Generator ✨</h2>
+                <p class="text-lg text-gray-600 mt-2">Generate a needs-based pitch that focuses on services.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8 max-w-3xl mx-auto">
+                <div class="flex flex-col md:flex-row gap-4 mb-4">
+                    <div class="flex-1">
+                        <label for="productName" class="block text-sm font-medium text-gray-700">Product</label>
+                        <input type="text" id="productName" placeholder="e.g., Apple MacBook Air" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                    </div>
+                    <div class="flex-1">
+                        <label for="customerNeed" class="block text-sm font-medium text-gray-700">Customer Need</label>
+                        <input type="text" id="customerNeed" placeholder="e.g., needs laptop for university" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2">
+                    </div>
+                </div>
+                <button id="generateBtn" class="w-full bg-[#118AB2] text-white font-bold py-3 px-6 rounded-xl shadow-md hover:bg-[#073B4C] transition duration-300">
+                    Generate Pitch ✨
+                </button>
+                <div id="pitch-output" class="mt-6 p-4 bg-gray-100 rounded-lg text-gray-800 hidden">
+                    <div id="loading" class="text-center font-semibold text-gray-500 hidden">Generating pitch...</div>
+                    <div id="pitchText" class="prose max-w-none"></div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="incentives" class="mb-16">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-[#073B4C]">Winning Together: Team Incentives</h2>
+                <p class="text-lg text-gray-600 mt-2">Let's support each other and share in the success.</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h3 class="text-2xl font-bold text-center text-[#073B4C] mb-8">Spiv Sharing for the Coffee Jar ☕</h3>
+                <div class="flex flex-col md:flex-row justify-center items-start md:items-center space-y-6 md:space-y-0 md:space-x-6 text-center">
+                    <div class="flex-1">
+                        <p class="text-lg font-bold text-[#118AB2]">A Non-Sales Team Member Helps...</p>
+                    </div>
+                    <div class="text-2xl font-bold text-gray-400 transform md:rotate-0 rotate-90">&rarr;</div>
+                    <div class="flex-1 bg-gray-100 p-4 rounded-lg">
+                        <p class="font-semibold text-[#073B4C]">If sale placed under <span class="font-bold">Sales Rep</span></p>
+                        <p class="text-2xl font-bold text-[#06D6A0] mt-2">1/3 Spiv</p>
+                        <p class="text-gray-600">to the Coffee Jar!</p>
+                    </div>
+                    <div class="text-xl font-bold text-gray-400">OR</div>
+                     <div class="flex-1 bg-gray-100 p-4 rounded-lg">
+                        <p class="font-semibold text-[#073B4C]">If sale placed under <span class="font-bold">Non-Sales Member</span></p>
+                        <p class="text-2xl font-bold text-[#06D6A0] mt-2">1/2 Spiv</p>
+                        <p class="text-gray-600">to the Coffee Jar!</p>
+                    </div>
+                </div>
+                <div class="mt-8 border-t pt-6 text-center grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div>
+                        <p class="text-lg font-semibold text-[#073B4C]">Two 3 or 5-Year Plans</p>
+                        <p class="text-gray-600">...earns the Sales Rep a coffee!</p>
+                    </div>
+                     <div>
+                        <p class="text-lg font-semibold text-[#073B4C]">Manager's Bonus</p>
+                        <p class="text-gray-600">...for the top service performer of the week!</p>
+                    </div>
+                     <div class="lg:col-span-1 sm:col-span-2">
+                        <p class="text-lg font-semibold text-[#073B4C]">Speedy Click & Collect</p>
+                        <p class="text-gray-600">...picking within an hour gets incentivised!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center py-8 bg-gray-100 border-t">
+        <p class="text-gray-600">Let's own our new 5% Services KPI and prove we're the best store to work at and shop at.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const wrapLabel = (label) => {
+                const max_width = 16;
+                if (label.length <= max_width) {
+                    return label;
+                }
+                const words = label.split(' ');
+                let lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > max_width) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine) {
+                    lines.push(currentLine);
+                }
+                return lines;
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                  return label.join(' ');
+                } else {
+                  return label;
+                }
+            };
+            
+            const palette = {
+                red: '#FF6B6B',
+                yellow: '#FFD166',
+                green: '#06D6A0',
+                blue: '#118AB2',
+                darkBlue: '#073B4C',
+                gray: '#E5E7EB'
+            };
+
+            const currentServicesKPI = 3.8;
+            const targetServicesKPI = 5.0;
+
+            const servicesDonutCtx = document.getElementById('servicesDonutChart').getContext('2d');
+            new Chart(servicesDonutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Current Performance', 'Remaining to Target'],
+                    datasets: [{
+                        data: [currentServicesKPI, Math.max(0, targetServicesKPI - currentServicesKPI)],
+                        backgroundColor: [palette.green, palette.gray],
+                        borderColor: ['#FFFFFF'],
+                        borderWidth: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: `${currentServicesKPI}% of ${targetServicesKPI}% Goal`,
+                            font: { size: 20, weight: 'bold' },
+                            color: palette.darkBlue,
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            const kpiBarCtx = document.getElementById('kpiBarChart').getContext('2d');
+            const kpiLabels = ['Services %', 'Protection %', 'Sales to Budget %'];
+            new Chart(kpiBarCtx, {
+                type: 'bar',
+                data: {
+                    labels: kpiLabels.map(l => wrapLabel(l)),
+                    datasets: [{
+                        label: 'Current',
+                        data: [3.8, 15.2, 95],
+                        backgroundColor: palette.blue,
+                        borderRadius: 6,
+                        barPercentage: 0.6,
+                    }, {
+                        label: 'Target',
+                        data: [5, 17, 100],
+                        backgroundColor: palette.gray,
+                        borderRadius: 6,
+                        barPercentage: 0.6,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 110,
+                             grid: {
+                                display: false,
+                             },
+                             ticks: {
+                                callback: function(value) {
+                                    return value + '%'
+                                }
+                             }
+                        },
+                        y: {
+                             grid: {
+                                display: false,
+                             }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+
+            const generateBtn = document.getElementById('generateBtn');
+            const productNameInput = document.getElementById('productName');
+            const customerNeedInput = document.getElementById('customerNeed');
+            const pitchOutput = document.getElementById('pitch-output');
+            const loadingIndicator = document.getElementById('loading');
+            const pitchText = document.getElementById('pitchText');
+
+            generateBtn.addEventListener('click', async () => {
+                const productName = productNameInput.value;
+                const customerNeed = customerNeedInput.value;
+                
+                if (!productName || !customerNeed) {
+                    alert('Please enter a product and a customer need.');
+                    return;
+                }
+
+                pitchOutput.classList.remove('hidden');
+                loadingIndicator.classList.remove('hidden');
+                pitchText.innerHTML = '';
+
+                try {
+                    const systemPrompt = "You are a highly-skilled sales coach at a major electronics retailer. Your goal is to generate a concise, service-focused sales pitch. The pitch should acknowledge the customer's need for the product, but immediately pivot to how a service plan or protection will enhance their enjoyment and protect their investment. Do not simply list features; craft a persuasive, benefit-oriented pitch that reframes the service as a crucial component of the product itself. Keep it under 100 words.";
+                    const userQuery = `Product: ${productName}. Customer Need: ${customerNeed}. Generate a sales pitch.`;
+                    const apiKey = "";
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: {
+                            parts: [{ text: systemPrompt }]
+                        },
+                    };
+                    
+                    let response = null;
+                    let retries = 3;
+                    while (retries > 0) {
+                      try {
+                        response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                        if (response.status !== 429) {
+                          break;
+                        }
+                        await new Promise(resolve => setTimeout(resolve, (3 - retries + 1) * 1000));
+                        retries--;
+                      } catch (error) {
+                        retries--;
+                        if (retries === 0) throw error;
+                      }
+                    }
+                    if (!response.ok) {
+                        const errorData = await response.json();
+                        throw new Error(`API error: ${errorData.error.message}`);
+                    }
+
+                    const result = await response.json();
+                    const generatedText = result?.candidates?.[0]?.content?.parts?.[0]?.text || "No pitch could be generated.";
+                    
+                    pitchText.innerHTML = generatedText.replace(/\n/g, '<br>');
+
+                } catch (error) {
+                    console.error("Failed to generate pitch:", error);
+                    pitchText.textContent = "Error generating pitch. Please try again.";
+                } finally {
+                    loadingIndicator.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
